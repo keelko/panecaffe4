@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pane & Caffè</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-brand {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        /* Custom scrollbar for better aesthetics */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animation for the hero image */
+        @keyframes ken-burns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, 2%); }
+        }
+        .animate-ken-burns {
+            animation: ken-burns 15s ease-out forwards;
+        }
+        
+        /* --- Logo Animation --- */
+        /* Infinite Animation Keyframes */
+        @keyframes logo-breathe-infinite {
+          0%, 80%, 100% { transform: scale(1); }
+          90% { transform: scale(1.04); }
+        }
+        @keyframes logo-shimmer-infinite {
+          85% { transform: translateX(-150%) skewX(-25deg); opacity: 0; }
+          90% { opacity: 0.7; }
+          95% { transform: translateX(150%) skewX(-25deg); opacity: 0; }
+        }
+
+        /* Hover Animation Keyframes */
+        @keyframes logo-breathe-hover {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.04); }
+        }
+        @keyframes logo-shimmer-hover {
+          10% { opacity: 0; }
+          20% { transform: translateX(-150%) skewX(-25deg); opacity: 0.7; }
+          70% { transform: translateX(150%) skewX(-25deg); opacity: 0; }
+          100% { opacity: 0; }
+        }
+        
+        .logo-container {
+          position: relative;
+          overflow: hidden;
+          border-radius: 50%;
+        }
+        .logo-container::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 50%;
+          height: 100%;
+          background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+          transform: translateX(-150%) skewX(-25deg);
+          pointer-events: none;
+          opacity: 0;
+        }
+        
+        /* Default infinite animations */
+        .logo-container > img {
+            animation: logo-breathe-infinite 6s ease-in-out infinite;
+        }
+        .logo-container::after {
+            animation: logo-shimmer-infinite 6s ease-in-out infinite;
+        }
+
+        /* Hover animations (triggered by parent with .group) */
+        .group:hover .logo-container > img {
+            animation: logo-breathe-hover 1.5s ease-in-out 1; /* Run once */
+        }
+        .group:hover .logo-container::after {
+            animation: logo-shimmer-hover 1.5s ease-in-out 1; /* Run once */
+        }
+
+        /* Jiggle animation for icons */
+        @keyframes jiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .animate-jiggle {
+            animation: jiggle 0.4s ease-in-out infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-black text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
